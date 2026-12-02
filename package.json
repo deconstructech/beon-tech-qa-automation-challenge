@@ -1,0 +1,30 @@
+{
+  "name": "beon-tech-qa-automation-challenge",
+  "version": "1.0.0",
+  "description": "BEON.TECH's QA Automation Exercise",
+  "keywords": [],
+  "license": "ISC",
+  "author": "Mauricio Paternina",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=ui",
+    "test:ui:headed": "playwright test --project=ui --headed",
+    "test:debug": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.25.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.25.1"
+}
