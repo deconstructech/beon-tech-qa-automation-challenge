@@ -43,8 +43,8 @@ and secrets would come from the CI secret store.
 
 | Command               | What it does                                    | Status            |
 | --------------------- | ----------------------------------------------- | ----------------- |
-| `pnpm test`           | Run all tests (API + UI), headless              | Available from #2 |
-| `pnpm test:api`       | Run API tests only                              | Available from #2 |
+| `pnpm test`           | Run all tests (API + UI), headless              | Available         |
+| `pnpm test:api`       | Run API tests only                              | Available         |
 | `pnpm test:ui`        | Run UI tests, headless                          | Available from #3 |
 | `pnpm test:ui:headed` | Run UI tests with a visible browser             | Available from #3 |
 | `pnpm test:debug`     | Open Playwright UI mode (interactive debugging) | Available         |
@@ -101,7 +101,7 @@ Key decisions are recorded as ADRs (Architecture Decision Records):
 The solution is built in reviewable pull requests, one per part of the challenge:
 
 1. **#1 Project scaffold**: Playwright setup, API/UI projects, oxfmt, oxlint, CI, docs
-2. **#2 API automation**: Restful-Booker booking lifecycle _(coming next)_
+2. **#2 API automation**: Restful-Booker booking lifecycle
 3. **#3 UI automation**: SauceDemo checkout flow _(planned)_
 4. **#4 Bug report and final docs**: `problem_user` exploratory findings _(planned)_
 
