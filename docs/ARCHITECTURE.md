@@ -46,7 +46,7 @@ src/data/   src/types/   src/utils/   (inputs, contracts, shared helpers)
 - Each page exposes `expectLoaded()` (URL + title) to make page transitions explicit.
 - Stateful buttons ("Add to cart" / "Remove") use `getByRole` so the label change is verified directly.
 
-### `src/fixtures` — Fixtures _(page fixtures added in PR #3)_
+### `src/fixtures` — Fixtures
 
 - Extend Playwright's `test` with page objects and API clients.
 - Fixtures are lazy: a test only gets what it asks for, so API tests never launch a browser.
