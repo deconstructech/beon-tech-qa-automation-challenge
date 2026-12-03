@@ -16,11 +16,11 @@ fails, later tests in the group are skipped.
 
 ## Alternatives considered
 
-| Option | Why not chosen |
-| --- | --- |
-| One test with `test.step()` per stage | Valid and even simpler. But produces one pass/fail in the report instead of five, making it harder to see which stage broke. |
+| Option                                                         | Why not chosen                                                                                                                                                                                                              |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One test with `test.step()` per stage                          | Valid and even simpler. But produces one pass/fail in the report instead of five, making it harder to see which stage broke.                                                                                                |
 | Independent tests, each creating its own preconditions via API | The gold standard for real suites (no coupling, parallel-safe). Overkill here: it would call create + auth in every test just to exercise one verb, adding noise and latency for no isolation benefit on a five-step chain. |
-| Shared state via `beforeAll` / `beforeEach` | `beforeAll` can set up the token and booking, but update and delete still depend on order. Splitting setup across hooks and tests obscures the flow. |
+| Shared state via `beforeAll` / `beforeEach`                    | `beforeAll` can set up the token and booking, but update and delete still depend on order. Splitting setup across hooks and tests obscures the flow.                                                                        |
 
 ## Consequences
 
