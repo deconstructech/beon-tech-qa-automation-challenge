@@ -1,6 +1,6 @@
 # Architecture
 
-> Status: scaffold (PR #1). Sections marked _planned_ are filled in by later PRs.
+> API layer landed in PR #2. Sections marked _planned_ are filled in by later PRs.
 
 ## Guiding principle
 
@@ -32,7 +32,7 @@ src/pages/   src/api/   (mechanics: how we talk to the UI and the API)
 src/data/   src/types/   src/utils/   (inputs, contracts, shared helpers)
 ```
 
-### `src/api` — API clients _(planned, PR #2)_
+### `src/api` — API clients
 
 - Wrap endpoints in domain methods (`create`, `get`, `update`, `delete`).
 - Return the raw `APIResponse`; **tests own assertions**, so the same client serves positive and negative tests.
@@ -45,7 +45,7 @@ src/data/   src/types/   src/utils/   (inputs, contracts, shared helpers)
 - Methods are named after user intent (`loginAs`, `proceedToCheckout`), not clicks.
 - Each page exposes `expectLoaded()` (URL + title) to make page transitions explicit.
 
-### `src/fixtures` — Fixtures _(planned, PR #2–#3)_
+### `src/fixtures` — Fixtures _(page fixtures added in PR #3)_
 
 - Extend Playwright's `test` with page objects and API clients.
 - Fixtures are lazy: a test only gets what it asks for, so API tests never launch a browser.
