@@ -41,19 +41,19 @@ and secrets would come from the CI secret store.
 
 ## Scripts
 
-| Command               | What it does                                    | Status            |
-| --------------------- | ----------------------------------------------- | ----------------- |
-| `pnpm test`           | Run all tests (API + UI), headless              | Available         |
-| `pnpm test:api`       | Run API tests only                              | Available         |
-| `pnpm test:ui`        | Run UI tests, headless                          | Available from #3 |
-| `pnpm test:ui:headed` | Run UI tests with a visible browser             | Available from #3 |
-| `pnpm test:debug`     | Open Playwright UI mode (interactive debugging) | Available         |
-| `pnpm report`         | Open the last HTML report                       | Available         |
-| `pnpm lint`           | Lint with oxlint                                | Available         |
-| `pnpm lint:fix`       | Lint and auto-fix                               | Available         |
-| `pnpm format`         | Format all files with oxfmt                     | Available         |
-| `pnpm format:check`   | Check formatting without writing (used in CI)   | Available         |
-| `pnpm typecheck`      | Type-check with `tsc --noEmit`                  | Available         |
+| Command               | What it does                                    | Status    |
+| --------------------- | ----------------------------------------------- | --------- |
+| `pnpm test`           | Run all tests (API + UI), headless              | Available |
+| `pnpm test:api`       | Run API tests only                              | Available |
+| `pnpm test:ui`        | Run UI tests, headless                          | Available |
+| `pnpm test:ui:headed` | Run UI tests with a visible browser             | Available |
+| `pnpm test:debug`     | Open Playwright UI mode (interactive debugging) | Available |
+| `pnpm report`         | Open the last HTML report                       | Available |
+| `pnpm lint`           | Lint with oxlint                                | Available |
+| `pnpm lint:fix`       | Lint and auto-fix                               | Available |
+| `pnpm format`         | Format all files with oxfmt                     | Available |
+| `pnpm format:check`   | Check formatting without writing (used in CI)   | Available |
+| `pnpm typecheck`      | Type-check with `tsc --noEmit`                  | Available |
 
 ## Project structure
 
@@ -95,6 +95,7 @@ Key decisions are recorded as ADRs (Architecture Decision Records):
 - [ADR 0001 — Playwright with TypeScript](docs/adr/0001-playwright-typescript.md)
 - [ADR 0002 — Oxc toolchain (oxfmt + oxlint)](docs/adr/0002-oxc-tooling.md)
 - [ADR 0003 — Project structure](docs/adr/0003-project-structure.md)
+- [ADR 0005 — Page Object Model](docs/adr/0005-page-object-model.md)
 
 ## Development history
 
@@ -102,7 +103,7 @@ The solution is built in reviewable pull requests, one per part of the challenge
 
 1. **#1 Project scaffold**: Playwright setup, API/UI projects, oxfmt, oxlint, CI, docs
 2. **#2 API automation**: Restful-Booker booking lifecycle
-3. **#3 UI automation**: SauceDemo checkout flow _(planned)_
+3. **#3 UI automation**: SauceDemo checkout flow
 4. **#4 Bug report and final docs**: `problem_user` exploratory findings _(planned)_
 
 ## Bug report
