@@ -1,6 +1,6 @@
 # Architecture
 
-> API layer landed in PR #2. Sections marked _planned_ are filled in by later PRs.
+> API layer landed in PR #2. UI pages landed in PR #3.
 
 ## Guiding principle
 
@@ -38,12 +38,13 @@ src/data/   src/types/   src/utils/   (inputs, contracts, shared helpers)
 - Return the raw `APIResponse`; **tests own assertions**, so the same client serves positive and negative tests.
 - Auth headers are built in one private method.
 
-### `src/pages` — Page objects _(planned, PR #3)_
+### `src/pages` — Page objects ([ADR 0005](adr/0005-page-object-model.md))
 
-- One class per screen.
+- One class per screen: `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutInfoPage`, `CheckoutOverviewPage`, `CheckoutCompletePage`.
 - Locators are `private readonly`, defined once in the constructor.
-- Methods are named after user intent (`loginAs`, `proceedToCheckout`), not clicks.
+- Methods are named after user intent (`loginAs`, `addRandomDistinctProducts`, `submit`), not clicks.
 - Each page exposes `expectLoaded()` (URL + title) to make page transitions explicit.
+- Stateful buttons ("Add to cart" / "Remove") use `getByRole` so the label change is verified directly.
 
 ### `src/fixtures` — Fixtures _(page fixtures added in PR #3)_
 
@@ -54,12 +55,15 @@ src/data/   src/types/   src/utils/   (inputs, contracts, shared helpers)
 
 - Factories return valid defaults that tests override (`buildBooking({ ... })`).
 - Values that must be unique on shared public environments include a timestamp.
-- Credentials are read from environment variables.
+- `users.ts`: SauceDemo credentials from environment variables with safe demo defaults.
+- `customer`: checkout form data kept in one place.
 
 ### `src/types` and `src/utils`
 
 - `types`: TypeScript interfaces for API payloads (compile-time contract checks).
-- `utils`: small pure helpers shared by several layers.
+- `utils/shuffle.ts`: Fisher-Yates shuffle for unbiased random product selection.
+- `utils/locators.ts`: `itemByName` helper reused by inventory, cart, and overview pages.
+- `utils/price.ts`: `parsePrice` strips currency symbols from DOM text.
 
 ## Test projects
 
@@ -74,7 +78,7 @@ Each project can run alone (`pnpm test:api`, `pnpm test:ui`).
 
 ## Conventions
 
-### Locators _(applies from PR #3)_
+### Locators
 
 Priority order:
 
